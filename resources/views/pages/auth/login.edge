@@ -1,0 +1,32 @@
+@layout({
+title: "Login"
+})
+
+<div class="hero">
+    <div class="hero-content flex flex-col">
+        <h1 class="font-bold text-4xl">Login</h1>
+        <form action="{{ route('auth.login.store') }}" method="POST"
+            class="fieldset bg-base-200 border-base-300 rounded-box w-xs border p-4">
+            
+            {{ csrfField() }}
+
+            <legend class="fieldset-legend">Login</legend>
+
+            @!form.input({
+                label: 'Email',
+                name: 'email',
+                type: 'email'
+            })
+            
+            @!form.input({
+                label: 'Password',
+                name: 'password',
+                type: 'password'
+            })
+            
+            <button type="submit" class="btn btn-neutral mt-4">Login</button>
+        </form>
+    </div>
+</div>
+
+@end

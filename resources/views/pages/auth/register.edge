@@ -1,0 +1,37 @@
+@layout({
+title: "Register"
+})
+
+<div class="hero">
+    <div class="hero-content flex flex-col">
+        <h1 class="font-bold text-4xl">Register</h1>
+        <form action="{{ route('auth.register.store') }}" method="POST"
+            class="fieldset bg-base-200 border-base-300 rounded-box w-xs border p-4">
+            
+            {{ csrfField() }}
+
+            <legend class="fieldset-legend">Register</legend>
+
+            @!form.input({
+                label: 'Name',
+                name: 'fullName',
+            })
+            
+            @!form.input({
+                label: 'Email',
+                name: 'email',
+                type: 'email'
+            })
+            
+            @!form.input({
+                label: 'Password',
+                name: 'password',
+                type: 'password'
+            })
+            
+            <button type="submit" class="btn btn-neutral mt-4">register</button>
+        </form>
+    </div>
+</div>
+
+@end

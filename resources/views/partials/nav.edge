@@ -1,0 +1,7 @@
+<nav>
+    <div role="tablist" class="tabs tabs-border">
+        <a role="tab" href="/" class="tab {{ request.url() === '/' ? 'tab-active' : '' }}">Home</a>
+        <a role="tab" href="/auth/register" class="tab {{ request.url() === '/auth/register' ? 'tab-active' : '' }}">Register</a>
+        <a role="tab" href="/auth/login" class="tab {{ request.url() === '/auth/login' ? 'tab-active' : '' }}">Login</a>
+    </div>
+</nav>

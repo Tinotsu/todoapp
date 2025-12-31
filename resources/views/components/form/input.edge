@@ -1,0 +1,30 @@
+@let(valueOld = name ? old(name) : '')
+@let(value = $props.value || valueOld)
+
+@if ($slots.label || label)
+<label class="label">
+    @if ($slots.label)
+    {{{ await $slots.label() }}}
+    @else
+    {{ label }}
+    @endif
+</label>
+@endif
+
+@if (type === 'select')
+<select name="{{ name || '' }}">
+    {{{ await $slots.main() }}}
+</select>
+@elseif (type === 'textarea')
+<textarea name="{{ name || '' }}">{{ value || '' }}</textarea>
+@else
+<input class="input" type="{{ type || 'text' }}" name="{{ name || '' }}" value="{{ value || '' }}" placeholder="{{ label || '' }}" />
+@endif
+
+@if (name)
+@inputError(name)
+<p class="text-xs text-red-400">
+    {{ $messages.join(', ') }}
+</p>
+@end
+@endif
