@@ -10,6 +10,12 @@ title: "Login"
             
             {{ csrfField() }}
 
+            @error('E_INVALID_CREDENTIALS')
+                <p class="text-xs text-red-400">
+                    {{ $message }}
+                </p>
+            @end
+
             <legend class="fieldset-legend">Login</legend>
 
             @!form.input({
@@ -23,6 +29,11 @@ title: "Login"
                 name: 'password',
                 type: 'password'
             })
+
+              <label class="label">
+                <input type="checkbox" name="isRememberMe" checked="checked" class="checkbox" />
+                Remember me
+              </label>
             
             <button type="submit" class="btn btn-neutral mt-4">Login</button>
         </form>

@@ -1,8 +1,33 @@
 @layout({
   title: "ToDoApp Home Page"
 })
-<h1 class="text-3xl text-red-400 font-bold underline">
-  Hello world! I use vim in vscode !
-</h1>
-<p class="text-blue-700">This text</p>
+<div class="flex flex-col gap-8">
+  <h1 class="text-6xl text-red-400 font-bold">
+    MY TO DO APP
+  </h1>
+
+  @if (!await auth.check())
+  <a class="text-blue-700 ml-12" href="/auth/login">Login to start to make your first todo</a>
+
+  <div class="flex flex-col gap-4">
+    <h2 class="text-4xl font-bold">Features</h2>
+
+    <div class="flex mx-6 gap-12">
+      <div class="card bg-base-100 w-96 shadow-sm">
+        <figure class="px-10 pt-10">
+          <img src="https://img.daisyui.com/images/stock/photo-1606107557195-0e29a4b5b4aa.webp" alt="Shoes"
+            class="rounded-xl" />
+        </figure>
+        <div class="card-body items-center text-center">
+          <h2 class="card-title">Make your first ToDo!</h2>
+          <p>Planning your life with todo note will make it easy for you to achieve your goals.</p>
+          <div class="card-actions">
+            <a class="btn btn-primary" href="/auth/register">Create account</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  @end
+  
+</div>
 @end

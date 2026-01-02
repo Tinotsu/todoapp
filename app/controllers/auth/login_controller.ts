@@ -7,10 +7,11 @@ export default class LoginController {
         return view.render('pages/auth/login')
     }
     
-    async store({ request, response }: HttpContext) {
+    async store({ request, response, auth }: HttpContext) {
         console.log('register store')
-        const data = await request.validateUsing(loginValidator)
-        console.log({data})
+        const { email, password, isRememberMe } = await request.validateUsing(loginValidator)
+        const user = await User.verifyCredentials(email, password)
+        await auth.use('web').login(user, isRememberMe)
 
         return response.redirect().toRoute('home')
     }
