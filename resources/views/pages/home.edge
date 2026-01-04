@@ -27,7 +27,12 @@
         </div>
       </div>
     </div>
+  @else
+  <div class="flex gap-6">
+    @!todo.form()
+    @!todo.list({ todos })
+
+  </div>
   @end
-  
 </div>
 @end

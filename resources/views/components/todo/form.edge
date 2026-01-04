@@ -1,0 +1,28 @@
+<form method="POST" action="{{ route('todo.store') }}"
+    class="fieldset h-fit bg-base-200 border-base-300 rounded-box w-xs border p-4">
+
+    {{ csrfField() }}
+
+    <legend class="fieldset-legend">New ToDo</legend>
+
+    @!form.input({
+        label: 'Title',
+        name: 'title',
+        type: 'text'
+    })
+
+    @!form.input({
+        label: 'Dead-line',
+        name: 'deadline',
+        type: 'datetime-local'
+    })
+
+    @!form.input({
+        label: 'Details',
+        name: 'body',
+        type: 'textarea'
+    })
+
+    <button type="submit" class="btn bg-white" >Create</button>
+
+</form>

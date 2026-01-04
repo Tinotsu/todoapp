@@ -1,0 +1,47 @@
+<li class="list-row justify-between flex">
+
+    <div class="w-full">
+        <div class="flex justify-between mb-2">
+            <p class="font-bold w-1/2">{{ todo.title }}</p>
+            <div class=" justify-self-end w-1/2">tue. jan 15 2026 05:30 pm</div>
+        </div>
+        <p class="list-col-wrap text-xs">{{ todo.body }}</p>
+        <form method="post" action="{{ route('todo.destroy', {id: todo.id }) }}?_method=DELETE">
+            {{ csrfField() }}
+            <button type="submit" class="btn btn-xs btn-error">delete</button> 
+        </form>
+    </div>
+
+    <div class="flex gap-4 w-fit">
+        <div class="flex gap-3">
+            <div>
+                <span class="countdown font-mono text-3xl">
+                    <span style="--value:15;" aria-live="polite" aria-label="15">15</span>
+                </span>
+                days
+            </div>
+            <div>
+                <span class="countdown font-mono text-3xl">
+                    <span style="--value:10;" aria-live="polite" aria-label="10">10</span>
+                </span>
+                hours
+            </div>
+            <div>
+                <span class="countdown font-mono text-3xl">
+                    <span style="--value:24;" aria-live="polite" aria-label="24">24</span>
+                </span>
+                min
+            </div>
+            <div>
+                <span class="countdown font-mono text-3xl">
+                    <span style="--value:59;" aria-live="polite" aria-label="59">59</span>
+                </span>
+                sec
+            </div>
+        </div>
+        <form method="POST" action="{{ route('todo.check')}}">
+            <input type="checkbox" class="checkbox checkbox-xl" />
+        </form>
+    </div>
+
+</li>

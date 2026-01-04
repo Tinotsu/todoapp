@@ -1,0 +1,9 @@
+<ul class="list bg-base-200 rounded-box shadow-md w-2/3">
+  
+  <li class="p-4 pb-2 text-xs opacity-60 tracking-wide">Next things to do</li>
+
+  @each (todo in todos)
+  @!todo.task({ todo })
+  @end
+
+</ul>

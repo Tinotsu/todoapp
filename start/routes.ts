@@ -13,8 +13,10 @@ import RegisterController from '#controllers/auth/register_controller'
 import LoginController from '#controllers/auth/login_controller'
 import LogoutController from '#controllers/auth/logout_controller'
 import { middleware } from './kernel.js'
+import TodosController from '#controllers/todos_controller'
+import auth from '@adonisjs/auth/services/main'
 
-router.on('/').render('pages/home').as('home')
+router.get('/', [TodosController, 'index']).as('home')
 
 router
     .group(() => {
@@ -28,6 +30,17 @@ router
     })
     .prefix('/auth')
     .as('auth')
+
+router
+    .group(() => {
+        router.get('/get', [TodosController, 'index']).as('index').use(middleware.auth())
+        router.post('/post', [TodosController, 'store']).as('store').use(middleware.auth())
+        router.put('/todo', [TodosController, 'check']).as('check').use(middleware.auth())
+
+        router.delete('/:id/delete', [TodosController, 'destroy']).as('destroy').use(middleware.auth())
+    })
+    .as('todo')
+    .use(middleware.auth())
 
 router
     .group(() => {

@@ -7,12 +7,13 @@ export default class extends BaseSchema {
     this.schema.createTable(this.tableName, (table) => {
       table.increments('id')
       table.integer('user_id').unsigned().references('users.id').onDelete('CASCADE')
-      table.boolean('is_done').notNullable()
+      table.boolean('is_done').notNullable().defaultTo(false)
       table.string('title').notNullable()
-      table.string('body').notNullable()
+      table.string('body').notNullable().defaultTo('')
+      table.dateTime('deadline').notNullable()
 
-      table.timestamp('created_at')
-      table.timestamp('updated_at')
+      table.timestamp('created_at').notNullable()
+      table.timestamp('updated_at').notNullable()
     })
   }
 

@@ -12,13 +12,20 @@
 @endif
 
 @if (type === 'select')
+
 <select name="{{ name || '' }}">
     {{{ await $slots.main() }}}
 </select>
+
 @elseif (type === 'textarea')
-<textarea name="{{ name || '' }}">{{ value || '' }}</textarea>
+<textarea name="{{ name || '' }}" class="textarea" placeholder="{{ label || '' }}">{{ value || '' }}</textarea>
+
+@elseif(type === 'datetime-local')
+<input name="{{ name || '' }}" type="datetime-local" class="input" value="{{ value || '' }}"/>
+
 @else
 <input class="input" type="{{ type || 'text' }}" name="{{ name || '' }}" value="{{ value || '' }}" placeholder="{{ label || '' }}" />
+
 @endif
 
 @if (name)
