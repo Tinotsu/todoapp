@@ -3,7 +3,9 @@
   <li class="p-4 pb-2 text-xs opacity-60 tracking-wide">Next things to do</li>
 
   @each (todo in todos)
+  @if (!todo.isDone)
   @!todo.task({ todo })
+  @end
   @end
 
 </ul>

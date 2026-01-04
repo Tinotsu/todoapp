@@ -3,45 +3,73 @@
     <div class="w-full">
         <div class="flex justify-between mb-2">
             <p class="font-bold w-1/2">{{ todo.title }}</p>
-            <div class=" justify-self-end w-1/2">tue. jan 15 2026 05:30 pm</div>
+            <div class=" justify-self-end w-1/2">{{ todo.deadline.toFormat('MMM dd, yyyy HH:mm') }}</div>
         </div>
         <p class="list-col-wrap text-xs">{{ todo.body }}</p>
         <form method="post" action="{{ route('todo.destroy', {id: todo.id }) }}?_method=DELETE">
             {{ csrfField() }}
-            <button type="submit" class="btn btn-xs btn-error">delete</button> 
+            <button type="submit" class="btn btn-xs btn-error">delete</button>
         </form>
     </div>
 
     <div class="flex gap-4 w-fit">
-        <div class="flex gap-3">
+        <div class="countdown-timer flex gap-3" data-deadline="{{ todo.deadline.toISO() }}">
             <div>
                 <span class="countdown font-mono text-3xl">
-                    <span style="--value:15;" aria-live="polite" aria-label="15">15</span>
+                    <span class="countdown-days" style="--value:0;"></span>
                 </span>
                 days
             </div>
             <div>
                 <span class="countdown font-mono text-3xl">
-                    <span style="--value:10;" aria-live="polite" aria-label="10">10</span>
+                    <span class="countdown-hours" style="--value:0;"></span>
                 </span>
                 hours
             </div>
             <div>
                 <span class="countdown font-mono text-3xl">
-                    <span style="--value:24;" aria-live="polite" aria-label="24">24</span>
+                    <span class="countdown-minutes" style="--value:0;"></span>
                 </span>
                 min
             </div>
             <div>
                 <span class="countdown font-mono text-3xl">
-                    <span style="--value:59;" aria-live="polite" aria-label="59">59</span>
+                    <span class="countdown-seconds" style="--value:0;"></span>
                 </span>
                 sec
             </div>
         </div>
-        <form method="POST" action="{{ route('todo.check')}}">
-            <input type="checkbox" class="checkbox checkbox-xl" />
+        <form method="POST" action="{{ route('todo.check', { id: todo.id })}}?_method=PUT">
+            {{ csrfField() }}
+            <button type="submit" class="checkbox checkbox-xl" />
         </form>
     </div>
 
 </li>
+
+<script>
+    (function() {
+        function updateCountdowns() {
+            document.querySelectorAll('.countdown-timer').forEach(timer => {
+                const deadline = new Date(timer.dataset.deadline);
+                const now = new Date();
+                let diff = deadline - now;
+
+                if (diff < 0) diff = 0;
+
+                const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+                timer.querySelector('.countdown-days').style.setProperty('--value', days);
+                timer.querySelector('.countdown-hours').style.setProperty('--value', hours);
+                timer.querySelector('.countdown-minutes').style.setProperty('--value', minutes);
+                timer.querySelector('.countdown-seconds').style.setProperty('--value', seconds);
+            });
+        }
+
+        updateCountdowns();
+        setInterval(updateCountdowns, 1000);
+    })();
+</script>

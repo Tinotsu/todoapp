@@ -35,8 +35,7 @@ router
     .group(() => {
         router.get('/get', [TodosController, 'index']).as('index').use(middleware.auth())
         router.post('/post', [TodosController, 'store']).as('store').use(middleware.auth())
-        router.put('/todo', [TodosController, 'check']).as('check').use(middleware.auth())
-
+        router.put('/:id/put', [TodosController, 'check']).as('check').use(middleware.auth())
         router.delete('/:id/delete', [TodosController, 'destroy']).as('destroy').use(middleware.auth())
     })
     .as('todo')

@@ -1,0 +1,31 @@
+<div class="">
+    <h3 class="mb-4 text-2xl font-bold">Task realised</h3>
+    <div class="overflow-x-auto rounded-2xl border-b border-base-content/2 bg-base-200">
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Title</th>
+                    <th>Description</th>
+                    <th>Uncheck</th>
+                </tr>
+            </thead>
+            @each (todo in todos)
+            @if (todo.isDone)
+            <!-- head -->
+            <tbody>
+                <tr>
+                    <td>{{ todo.title }}</td>
+                    <td>{{ todo.body }}</td>
+                    <td class="grid place-content-center">
+                        <form method="POST" action="{{ route('todo.check', { id: todo.id })}}?_method=PUT">
+                            {{ csrfField() }}
+                            <button type="submit" class="checkbox checkbox-xl" />
+                        </form>
+                    </td>
+                </tr>
+            </tbody>
+            @end
+            @end
+        </table>
+    </div>
+</div>
